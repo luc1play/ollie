@@ -1,0 +1,13 @@
+/* How the pages move. Everything settles in about half a second and nothing loops. Off when someone prefers less motion. */
+.wait{opacity:0!important}@media print{.wait{opacity:1!important}}
+.rl{display:inline-block;overflow:hidden;vertical-align:top;font-style:normal}.rl i{display:block;font-style:normal;white-space:pre}
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+.pill{view-transition-name:menu}
+@keyframes come{from{opacity:0;transform:translateY(36px)}}
+.hero .words>*,.apart .words>*,.top .words>*,.buy .panel>*,.try .panel>*{animation:come .8s cubic-bezier(.2,1,.3,1) backwards}
+:is(.words,.panel)>:nth-child(2){animation-delay:.09s!important}:is(.words,.panel)>:nth-child(3){animation-delay:.18s!important}:is(.words,.panel)>:nth-child(n+4){animation-delay:.27s!important}
+/* the part you are reading is big and clear, the next one is small and faded, like his own lists */
+.move .steps article>*{transition:opacity .5s,scale .6s cubic-bezier(.2,1,.3,1);transform-origin:0 50%}.move .steps article:not(.on)>*{opacity:.42;scale:.93}
+.hero canvas{cursor:pointer}}
+.swatches{overflow:clip}

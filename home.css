@@ -11,3 +11,8 @@
 .last{background:var(--coral);color:#2b0d04;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 5vw;align-items:center;padding:clamp(64px,8vw,110px) max(var(--pad),calc(50vw - 620px))}.last .words{display:grid;gap:18px}.last p{font-size:clamp(17px,1.5vw,20px);max-width:38ch}.last img{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%}.last .row{display:flex;flex-wrap:wrap;gap:12px}.last .go{background:#2b0d04;color:#fff}
 @media(max-width:760px){.day,.joins li,.outside,.made,.pool,.last,.lists{grid-template-columns:minmax(0,1fr)}.day{padding-top:56px}.day .stage{height:58svh;margin:0 calc(-1*var(--pad))}.quietly,.helps{grid-template-columns:minmax(0,1fr)}}
 .day .fine,.outside .fine,.pool>.fine{margin:0;color:inherit}.outside .fine{color:#c9bda8}
+/* what is free, and what needs a subscription */
+.split{background:var(--bg);padding:clamp(64px,8vw,110px) max(var(--pad),calc(50vw - 620px));--soft:light-dark(#47605d,#b3c6c1)}
+.split .two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.split .two2>div{border-radius:28px;padding:30px 28px 20px;color:#12302e;background:#b4c8a2}.split .two2>div+div{background:#a9d5d3}
+.split ul{list-style:none;margin:14px 0 0;padding:0}.split li{padding:13px 0;border-top:1px solid #12302e33;line-height:1.35}.split .fine{margin-top:22px;color:var(--soft);font-size:16px}
+@media(max-width:760px){.split .two2{grid-template-columns:minmax(0,1fr)}}

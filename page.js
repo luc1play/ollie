@@ -42,19 +42,22 @@ const STORY = {
 const OPEN = {
   whole: {explode: 0, fit: 4, ty: 1.5, az: 24, el: 8, yaw: 0}, face: {explode: 1, fit: 3, wide: 2.7, ty: 5.62, az: 52, el: 6, yaw: 0}, brain: {explode: 1, fit: 1.25, wide: 1.45, ty: 3.52, az: 28, el: 30, yaw: 0},
   neck: {explode: 1, fit: 1.2, wide: 1.25, ty: 3.2, az: 60, el: 10, yaw: 0}, voice: {explode: 1, fit: 2, wide: 2.7, ty: .62, az: 40, el: 12, yaw: 0}, base: {explode: 1, fit: 2, wide: 2.3, ty: -.38, az: 28, el: 26, yaw: 0}};
-const follow = (sec, view, map) => { const L = [...document.querySelectorAll(sec + ' article')]; let was = ''; return () => { const mid = innerHeight * (innerWidth < 761 ? .78 : .55); let b = L[0]; for (const a of L) if (a.getBoundingClientRect().top < mid) b = a; const k = b.dataset.s; if (k !== was) { was = k; view.go(map[k]); } if (k === 'turn') { const r = b.getBoundingClientRect(), u = clamp((innerHeight * .75 - r.top) / r.height, 0, 1); view.go({yaw: Math.sin(u * Math.PI * 1.5) * 52}); } }; };
+const follow = (sec, view, map) => { const L = [...document.querySelectorAll(sec + ' article')]; let was = ''; return () => { const mid = innerHeight * (innerWidth < 761 ? .78 : .55); let b = L[0]; for (const a of L) if (a.getBoundingClientRect().top < mid) b = a; const k = b.dataset.s; if (k !== was) { was = k; view.go(map[k]); for (const a of L) a.classList.toggle('on', a === b); } if (k === 'turn') { const r = b.getBoundingClientRect(), u = clamp((innerHeight * .75 - r.top) / r.height, 0, 1); view.go({yaw: Math.sin(u * Math.PI * 1.5) * 52}); } }; };
 
 const tell = $('#load');
 try {
   if (!window.WebGLRenderingContext) throw Error('no 3D here');
   Ollie.load('', p => { tell.textContent = p < 1 ? `Bringing him to life, ${Math.round(p * 100)}%` : ''; }).then(() => { tell.textContent = '';
-    new View(cv('hero'), {skin: 'pebble', screen: 'blank', yaw: 0, az: -14, el: 7, fit: 3.75, wide: 2.1, ty: 1.5});
+    const h = new View(cv('hero'), {skin: 'pebble', screen: 'blank', yaw: still ? 0 : -46, mood: still ? 'calm' : 'sleepy', light: still ? 1 : .5, az: -14, el: 7, fit: 3.75, wide: 2.1, ty: 1.5});
+    // he wakes up, looks round the room, finds you and is glad. Tap him and he answers
+    let acts = []; const act = L => { acts.forEach(clearTimeout); acts = L.map(([t, o]) => setTimeout(() => h.go(o), t)); };
+    if (!still) { act([[700, {mood: 'wonder', light: 1, ring: 'breathe', ringColor: '#7fe3ff'}], [1500, {yaw: 30, mood: 'calm'}], [2700, {yaw: 0}], [3300, {mood: 'happy'}], [5200, {mood: 'calm', ring: 'off'}]]); let way = 1; h.c.addEventListener('click', () => { way = -way; act([[0, {mood: 'happy', yaw: 16 * way, ring: 'breathe', ringColor: '#7fe3ff'}], [260, {yaw: -12 * way}], [560, {yaw: 0}], [2000, {mood: 'calm', ring: 'off'}]]); }); }
     const s = new View(cv('story'), {skin: 'pebble', ...STORY.turn}), i = new View(cv('inside'), {skin: 'sage', screen: 'blank', ...OPEN.whole}), g = new View(cv('guard'), {skin: 'pebble', screen: 'guarding', light: .3, yaw: 0, az: 10, el: 6, fit: 3.7, wide: 2, ty: 1.55, look: {keyColor: '#9fc0e6', sky: '#9fb8d8'}});
     const loud = new View(cv('sound'), {skin: 'mist', screen: 'music', yaw: 0, az: 0, el: 3, fit: 3.7, wide: 2.1, ty: 1.55, ring: 'breathe', ringColor: '#ffd9a8'});
     colour = new View(cv('colour'), {skin: picked, screen: 'home', az: -18, el: 8, fit: 3.8, wide: 2.1, ty: 1.5, drag: true});
     const moves = [follow('.story', s, STORY), follow('.inside', i, OPEN), () => { const r = $('.guard').getBoundingClientRect(), u = clamp((-r.top) / innerHeight, 0, 1), t = clamp((u - .12) / .4, 0, 1); $('.guard').style.setProperty('--t', t.toFixed(3)); g.go({torch: t, cam: t, screen: t > .35 ? 'pin' : 'guarding', yaw: mix(-34, 6, t), light: mix(.3, .5, t)}); }];
     let due = false; const move = () => { due = false; moves.forEach(f => f()); }; addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(move); } }, {passive: true}); addEventListener('resize', move); move();
-    window.SITE = {s, i, g, colour, move};
+    window.SITE = {h, s, i, g, colour, move};
   }).catch(e => { console.warn(e); tell.textContent = ''; document.body.classList.add('flat'); });
 } catch (e) { console.warn(e); tell.textContent = ''; document.body.classList.add('flat'); }
 }

@@ -1,3 +1,5 @@
+@font-face{font-family:"FF Meta";src:url(fonts/book.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"FF Meta";src:url(fonts/bold.woff) format("woff");font-weight:700;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f2422);--ink:light-dark(#12302e,#eef5ef);--soft:light-dark(#47605d,#b3c6c1);--sage:light-dark(#b4c8a2,#2a4740);--deep:#12302e;--coral:#e8694a;--line:light-dark(#12302e26,#eef5ef2b);--pad:max(5vw,20px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}

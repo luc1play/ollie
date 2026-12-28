@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OllieAI</title>
-<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%230c0f10'/%3E%3Cg fill='%23e9fbfa'%3E%3Crect x='25' y='34' width='18' height='30' rx='8'/%3E%3Crect x='57' y='34' width='18' height='30' rx='8'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ollieai.css"><style>.trio article{display:flex;flex-direction:column}.trio .go{margin-top:auto;align-self:start}.trio .go[aria-disabled]{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor;cursor:default;font-size:16px}.trio ul{margin-bottom:24px}</style>
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <header class="bar"><nav aria-label="Ollie"><a class="logo" href="index.html">Ollie</a></nav></header>
 <main>
-<section class="top"><div class="words"><h1>OllieAI is how he thinks</h1><p>Ollie does the everyday things by himself. For bigger questions he thinks with Claude, the AI made by Anthropic, and a plan pays for that thinking.</p><a class="go light" href="#plans">See the plans</a></div>
+<section class="top"><div class="words"><h1>OllieAI is how he thinks</h1><p>Ollie does the everyday things by himself. For bigger questions he thinks with Claude, the AI made by Anthropic, and that part needs a paid subscription.</p><a class="go light" href="#plans">See the plans</a></div>
 <div class="view"><img src="photos/light.webp" alt="" width="1600" height="1200"><canvas data-v="ai" role="img" aria-label="Ollie listening, with a blue light at his base"></canvas></div></section>
 
 <section class="ask"><div class="words"><h2>Ask him something</h2><p>See which part of him answers.</p></div><div class="chat"><div class="chips" id="asks"></div><div class="answer" aria-live="polite"><p class="q" id="q"></p><p class="a" id="a"></p><p class="who"><i id="dot"></i><span id="who"></span></p></div></div></section>
@@ -34,5 +35,6 @@
 <script src="shop.js"></script><script src="menu.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="ollie.js"></script><script src="ollieai.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

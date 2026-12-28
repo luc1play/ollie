@@ -14,7 +14,7 @@ const DAY = [
   ['11:00 pm', '“Good night. First up tomorrow is the dentist.”', 'Then he goes dark, and stays quiet until you need him.', '#5d7480', R({screen: 'blank', mood: 'sleepy', light: .7})]];
 const show = () => { const i = +$('hour').value, [t, l, w, c, v] = DAY[i]; $('when').textContent = t; $('line').textContent = l; $('whyday').textContent = w; $('hour').setAttribute('aria-valuetext', t); $('day').style.setProperty('--d', c); $('day').classList.toggle('late', i > 7); view?.go({light: 1, ...v}); };
 $('hour').oninput = show; show();
-if (window.THREE && !document.body.classList.contains('flat')) Ollie.load('').then(() => { view = new Ollie.View(cv, {skin: 'pebble', ...DAY[0][4]}); show(); }).catch(() => {});
+if (window.THREE && window.Ollie && !document.body.classList.contains('flat')) Ollie.load('').then(() => { view = new Ollie.View(cv, {skin: 'pebble', ...DAY[0][4]}); show(); }).catch(() => {});
 const small = (x, y, c, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-20 0q2-34 20-34T20 0z" fill="${c}"/><circle cy="-46" r="24" fill="${c}"/><circle cy="-46" r="18" fill="#05080a"/><rect x="-9" y="-52" width="6" height="12" rx="3" fill="#e8fbff"/><rect x="3" y="-52" width="6" height="12" rx="3" fill="#e8fbff"/></g>`;
 const home = (x, y, w, l) => `<g transform="translate(${x} ${y})"><path class="roof" d="M${-w - 14} -78 0 -138 ${w + 14} -78z"/><path class="wall" d="M${-w} -80H${w}V22H${-w}z"/>${l.map(([dx, c]) => small(dx, 22, c, 1)).join('')}</g>`;
 $('homes').innerHTML = home(130, 250, 74, [[-32, '#a3b88f'], [32, '#cdcac6']]) + home(330, 190, 50, [[0, '#d98a68']]) + home(520, 260, 74, [[-32, '#9fd4d7'], [32, '#e0c79a']]);
