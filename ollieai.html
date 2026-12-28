@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OllieAI</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%230c0f10'/%3E%3Cg fill='%23e9fbfa'%3E%3Crect x='25' y='34' width='18' height='30' rx='8'/%3E%3Crect x='57' y='34' width='18' height='30' rx='8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ollieai.css"><style>.trio article{display:flex;flex-direction:column}.trio .go{margin-top:auto;align-self:start}.trio .go[aria-disabled]{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor;cursor:default;font-size:16px}.trio ul{margin-bottom:24px}</style>
+</head>
+<body>
+<header class="bar"><nav aria-label="Ollie"><a class="logo" href="index.html">Ollie</a></nav></header>
+<main>
+<section class="top"><div class="words"><h1>OllieAI is how he thinks</h1><p>Ollie does the everyday things by himself. For bigger questions he thinks with Claude, the AI made by Anthropic, and a plan pays for that thinking.</p><a class="go light" href="#plans">See the plans</a></div>
+<div class="view"><img src="photos/light.webp" alt="" width="1600" height="1200"><canvas data-v="ai" role="img" aria-label="Ollie listening, with a blue light at his base"></canvas></div></section>
+
+<section class="ask"><div class="words"><h2>Ask him something</h2><p>See which part of him answers.</p></div><div class="chat"><div class="chips" id="asks"></div><div class="answer" aria-live="polite"><p class="q" id="q"></p><p class="a" id="a"></p><p class="who"><i id="dot"></i><span id="who"></span></p></div></div></section>
+
+<section class="plans" id="plans"><div class="head2"><h2>Two plans, and one that’s free</h2><p>One plan covers every Ollie in your home and everyone who lives there. Grandparents in their own home have their own plan.</p></div>
+<div class="per" role="radiogroup" aria-label="How you’d pay"><button type="button" role="radio" aria-checked="true" data-p="m">Monthly</button><button type="button" role="radio" aria-checked="false" data-p="y" tabindex="-1">Yearly</button></div>
+<div class="trio">
+<article class="free"><h3>No plan</h3><p class="price"><b>Free</b></p><p>Ollie, just as he comes.</p><ul><li>Timers, alarms and lists</li><li>Weather and travel times</li><li>Lights and plugs</li><li>Your music</li><li>Guardian mode, watching over an empty house</li><li>Recipes you’ve saved</li><li>Talking from room to room, and family messages</li></ul></article>
+<article class="one"><h3>OllieAI</h3><p class="price"><b data-m="8.99" data-y="89"></b><span></span></p><p>For most homes.</p><ul><li>Everything he does without a plan</li><li><strong>1,500</strong> quick questions a month</li><li><strong>30</strong> bigger jobs a month</li><li>New recipes, made for what you have</li><li>Looking things up on the web</li></ul><a class="go" data-plan="ai"></a></article>
+<article class="plus"><h3>OllieAI+</h3><p class="price"><b data-m="19.99" data-y="199"></b><span></span></p><p>For busy homes, or a few Ollies.</p><ul><li>Everything in OllieAI</li><li><strong>4,000</strong> quick questions a month</li><li><strong>80</strong> bigger jobs a month</li><li>Jobs in his own web browser, such as finding a table for Friday</li><li>Several jobs at once</li></ul><a class="go" data-plan="plus"></a></article>
+</div><p class="fine2">Planned prices, before tax, paid through Square. A plan starts when your Ollie arrives, and renews each month or year until you stop it. Prices can change before Ollie is ready.</p></section>
+
+<section class="kinds"><h2>Quick or bigger?</h2><div class="two"><div><h3>A quick question</h3><p>“How long do I boil an egg?” One short answer, in a couple of seconds. At 1,500 a month you could ask about 50 a day.</p></div><div><h3>A bigger job</h3><p>“Plan dinners for the week and add what we need to the list.” He goes away, works through a few steps and tells you when it’s ready.</p></div></div></section>
+
+<section class="fair"><h2>No surprises</h2><div class="four"><div><h3>If you run out</h3><p>He tells you, and carries on with everything that needs no plan. You’re never charged extra.</p></div><div><h3>If you stop</h3><p>He’s still your Ollie. Your lists, alarms and family stay as they are.</p></div><div><h3>What leaves home</h3><p>Only what a question needs: your words and a few helpful notes. He turns speech into words by himself.</p></div><div><h3>What never does</h3><p>Your passwords. The AI never sees them. Pictures go only if you ask him to look at something, or if you let Guardian mode ask who’s there.</p></div></div></section>
+
+<section class="end"><h2>Now make him yours</h2><p>Pick a colour and a plan, and see how ordering will work.</p><a class="go" href="order.html">Go to the order page</a></section>
+</main>
+<footer><p class="logo">Ollie</p><p>This is the plan for OllieAI, not a finished service. The answers above are examples. Claude is made by Anthropic, which has no part in Ollie.</p><p class="by">by uDevelopment</p></footer>
+<script src="shop.js"></script><script src="menu.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="ollie.js"></script><script src="ollieai.js"></script>
+</body>
+</html>

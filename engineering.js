@@ -1,0 +1,13 @@
+{
+const $ = i => document.getElementById(i), cv = n => document.querySelector(`canvas[data-v=${n}]`); let apart = null, head = null, run = 0;
+const ends = {a: {explode: 0, fit: 3.9, wide: 2.2, ty: 1.5}, b: {explode: 1, fit: 9.6, wide: 3, ty: 2.75}}, mix = (a, b, t) => a + (b - a) * t;
+const pull = () => { const t = $('pull').value / 100; if (apart) apart.go(Object.fromEntries(Object.keys(ends.a).map(k => [k, mix(ends.a[k], ends.b[k], t)]))); }; $('pull').oninput = pull;
+// both from simulations/head_turn.py, a 60 degree turn: 1.3 seconds at one speed, 2.7 his way. Drawn on the same clock
+const SPAN = 2.7, OLD = t => Math.min(1, t / 1.3), NEW = t => { const u = Math.min(1, t / 2.7); return u * u * u * (u * (6 * u - 15) + 10); };
+const line = f => Array.from({length: 61}, (_, i) => `${i ? 'L' : 'M'}${(20 + i * 6).toFixed(1)} ${(130 - 100 * f(i / 60 * SPAN)).toFixed(1)}`).join(''); $('l-old').setAttribute('d', line(OLD)); $('l-new').setAttribute('d', line(NEW));
+let side = 1; const go = (f, me) => { const n = ++run, from = -30 * side, to = 30 * side, t0 = performance.now(); side = -side; for (const [b, l] of [['t-old', 'l-old'], ['t-new', 'l-new']]) { $(b).setAttribute('aria-pressed', b === me); $(l).classList.toggle('on', b === me); }
+  const tick = () => { if (n !== run) return; const t = window.Ollie?.still ? SPAN : (performance.now() - t0) / 1000, p = f(t); if (head) { head.s.yaw = head.to.yaw = from + (to - from) * p; Ollie.wake(); } $('dot').setAttribute('cx', 20 + 360 * Math.min(1, t / SPAN)); $('dot').setAttribute('cy', 130 - 100 * p); if (t < SPAN) requestAnimationFrame(tick); }; tick(); };
+$('t-old').onclick = () => go(OLD, 't-old'); $('t-new').onclick = () => go(NEW, 't-new'); $('t-new').setAttribute('aria-pressed', true); $('t-old').setAttribute('aria-pressed', false); $('l-new').classList.add('on');
+const flat = () => { document.body.classList.add('flat'); $('load').textContent = 'The 3D didn’t load here.'; }; let skin = 'pebble'; const has = window.THREE && window.Ollie; if (has) try { if (localStorage.ollieColour in Ollie.SKINS) skin = localStorage.ollieColour; } catch {}
+if (has) Ollie.load('', p => { if (p < 1 && $('pull').disabled) $('load').textContent = `Loading his parts, ${Math.round(p * 100)}%`; }).then(() => { $('pull').disabled = false; $('load').textContent = 'Drag him to look round the back'; apart = new Ollie.View(cv('apart'), {skin, screen: 'blank', az: 26, el: 8, drag: true, ...ends.a}); pull(); head = new Ollie.View(cv('turn'), {skin, screen: 'home', yaw: -30, az: 0, el: 6, fit: 3.7, wide: 2.1, ty: 1.5}); }).catch(flat); else flat();
+}
