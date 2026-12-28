@@ -95,7 +95,7 @@ footer{padding-bottom:120px!important}.cap{z-index:1}
 .phone{background:light-dark(#bcd5db,#17343a);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:32px 5vw;padding:clamp(64px,8vw,110px) max(var(--pad),calc(50vw - 620px)) 0;overflow:clip}.phone .words{display:grid;gap:18px;padding-bottom:clamp(24px,8vw,110px)}.phone .words p{font-size:clamp(17px,1.5vw,20px);max-width:40ch}.shots{display:flex;justify-content:center;gap:clamp(14px,2.4vw,32px);align-items:start;align-self:end}.shots img{width:min(46%,270px);border-radius:38px 38px 0 0;box-shadow:0 0 0 8px #10201f,0 20px 50px #0b1f1d45;height:clamp(330px,42vw,520px);object-fit:cover;object-position:top}.shots img+img{margin-top:52px;height:clamp(278px,38vw,468px)}
 .think{background:#12302e;color:#eef5ef;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center}.think img{width:100%;height:100%;min-height:440px;object-fit:cover}.think .words{display:grid;gap:18px;padding:clamp(48px,6vw,90px) max(var(--pad),calc(50vw - 620px)) clamp(48px,6vw,90px) clamp(24px,4vw,64px)}.think p{font-size:clamp(17px,1.5vw,20px);color:#cfe0d6;max-width:40ch}
 @media(max-width:760px){.hold{height:54svh}.ways,.phone,.think{grid-template-columns:minmax(0,1fr)}.phone .words{padding:0}.think img{min-height:0;aspect-ratio:4/3}.think .words{padding:40px var(--pad) 64px}.bar .links{display:none}}
-@media(max-width:374px){.pill a{min-width:44px;padding:0 9px}}
+@media(max-width:430px){.pill{gap:2px}.pill a{min-width:44px;padding:0 9px}.pill [aria-current] b{padding-left:6px}}
 @media(prefers-reduced-motion:reduce){.pill *,.pill a{transition:none}}
 
 /* pictures when you ask */
