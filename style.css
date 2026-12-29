@@ -83,7 +83,7 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 /* the menu: always at hand at the bottom */
 body{padding-bottom:0}.bar{position:static}.hold{top:0;height:100svh}html{scroll-padding-top:0}
 .pill{position:fixed;z-index:8;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 16px);bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:4px;padding:6px;border-radius:32px;background:light-dark(#fffffff0,#1b3633f2);box-shadow:0 6px 28px #0b1f1d3d,0 0 0 1px #0b1f1d14;color:light-dark(#12302e,#eef5ef)}
-@supports(backdrop-filter:blur(1px)){.pill{background:light-dark(#ffffffc4,#1b3633c9);backdrop-filter:blur(20px) saturate(1.5)}}
+@supports(backdrop-filter:blur(1px)){.pill{background:light-dark(#fffffff2,#1b3633f5);backdrop-filter:blur(20px) saturate(1.5)}}
 .pill a{display:flex;align-items:center;justify-content:center;min-width:50px;height:50px;padding:0 13px;border-radius:25px;text-decoration:none;font-size:16px;transition:background .5s cubic-bezier(.2,1,.3,1),color .3s,scale .3s}.pill a:active{scale:.94}.pill svg{flex:none;stroke-width:2.1}
 .pill span{display:grid;grid-template-columns:0fr;transition:grid-template-columns .5s cubic-bezier(.2,1,.3,1)}.pill b{overflow:hidden;white-space:nowrap;padding-left:0;transition:padding .5s}
 .pill [aria-current]{background:light-dark(#12302e,#eef5ef);color:light-dark(#fff,#12302e)}.pill [aria-current] span{grid-template-columns:1fr}.pill [aria-current] b{padding-left:8px}
