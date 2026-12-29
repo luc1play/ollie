@@ -16,3 +16,5 @@ SHOP.sub = (k, p) => SHOP.plans ? SHOP.safe(SHOP.plan[k]?.[p]) : '';
 SHOP.ready = (async () => { try { const m = /family=([\w-]+)/.exec(location.hash); if (m) { localStorage.ollieFamily = m[1]; history.replaceState(null, '', location.pathname); } const code = localStorage.ollieFamily; if (!code || !SHOP.family) return false;
   const b = Uint8Array.from(atob(SHOP.family), c => c.charCodeAt(0)), E = new TextEncoder(), raw = await crypto.subtle.importKey('raw', E.encode(code), 'PBKDF2', false, ['deriveKey']), k = await crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: b.slice(0, 16), iterations: 200000}, raw, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
   const o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(16, 28)}, k, b.slice(28)))); Object.assign(SHOP, {price: o.price, links: o.links, plan: o.plan, open: true, plans: true, isFamily: true}); document.documentElement.classList.add('family'); return true; } catch { return false; } })();
+// the link pasted into a tab that already has this page open
+addEventListener('hashchange', () => /family=/.test(location.hash) && location.reload());
