@@ -19,7 +19,7 @@ const roll = (el, d = 0) => { if (el.children.length || !/\d/.test(el.textConten
 // ---- when something comes into view, it moves once ----
 const jobs = new Map(), io = new IntersectionObserver(es => { let n = 0; for (const e of es) { const past = e.boundingClientRect.bottom < 0; if (!e.isIntersecting && !past) continue; const j = jobs.get(e.target); io.unobserve(e.target); jobs.delete(e.target); if (!j) continue; j.hide.forEach(h => h.classList.remove('wait')); if (!past) j.go(Math.min(n++, 7) * 80); } }, {rootMargin: '0px 0px -12% 0px'});
 const when = (el, go, hide = [el]) => { if (jobs.has(el)) return; hide.forEach(h => h.classList.add('wait')); jobs.set(el, {go, hide}); io.observe(el); };
-const each = (sel, move) => all(sel).forEach(el => { if (!el.closest('.steps,.pin,.hero,.apart,.top,.buy,.try,dialog')) when(el, d => move(el, d)); });
+const each = (sel, move) => all(sel).forEach(el => { if (!el.closest('.film,.steps,.pin,.hero,.apart,.top,.buy,.try,dialog')) when(el, d => move(el, d)); });
 
 all('.joins li').forEach(li => { const [a, b] = li.querySelectorAll('.know span'), t = li.querySelector('.then'); when(li, d => { play(a, [{opacity: 0, transform: 'translateX(-90px)'}, {opacity: 1, transform: 'none'}], d, 700, spring); play(b, [{opacity: 0, transform: 'translateX(90px)'}, {opacity: 1, transform: 'none'}], d, 700, spring); say(t, d + 300); }, [a, b, t]); });
 all('.changed li').forEach(li => when(li, d => { up(li, d); const [a, b] = li.querySelectorAll('.ba>*'); if (b) { play(a, [{opacity: 0}, {opacity: 1}], d + 200, 400); play(b, [{opacity: 0, transform: 'scale(.6)', transformOrigin: '0 100%'}, {opacity: 1, transform: 'none', transformOrigin: '0 100%'}], d + 650, 600, spring); roll(b, d + 650); } }));
@@ -35,6 +35,7 @@ each('.says2 dt,.head2 p,.head p,.words>:not(h2,.dots,.stage,.skip,input),.rooms
 const phones = all('.shots img'), hero = $('.hero'); let due = false;
 const move = () => { due = false; if (phones.length) { const r = phones[0].parentElement.getBoundingClientRect(), t = Math.max(0, Math.min(1.2, (r.top - innerHeight * .18) / (innerHeight * .8))); phones.forEach((p, i) => { p.style.translate = `0 ${(t * [70, 170, 280][i % 3]).toFixed(1)}px`; }); }
   const h = window.SITE?.h; if (hero && h) { const p = Math.max(0, Math.min(1, scrollY / hero.offsetHeight)); if (p < 1) h.go({el: 7 + p * 16, az: -14 + p * 30, gaze: p > .04 ? [0, Math.min(.9, p * 2)] : [0, 0]}); } };
+const pair = $('.pair'); if (pair) { const wipe = () => { const r = pair.getBoundingClientRect(); pair.style.setProperty('--x', (100 - 88 * Math.max(0, Math.min(1, (innerHeight * .82 - r.top) / (innerHeight * .62)))).toFixed(1) + '%'); }; addEventListener('scroll', wipe, {passive: true}); wipe(); }
 addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(move); } }, {passive: true}); addEventListener('resize', move); move();
 
 // ---- he shows it himself, once, until you touch it ----
@@ -43,11 +44,11 @@ const show = (box, steps, every, first = 700) => { if (!box) return; let i = 0, 
   const o = new IntersectionObserver(e => { clearTimeout(timer); if (e.at(-1).isIntersecting) timer = setTimeout(next, first); }, {rootMargin: '-35% 0px -35% 0px'}); o.observe(box); };
 const hour = $('#hour'); if (hour) show($('#day'), [1, 2, 3, 4, 5, 6, 7, 8].map(v => () => { hour.value = v; hour.dispatchEvent(new Event('input')); for (const k of ['#when', '#line', '#whyday']) up($(k), 0); }), 2600, 1800);
 const spots = $('.spots'); if (spots) show($('.house'), [...spots.children, spots.children[0]].slice(1).map(b => () => b.click()), 2200);
-const asks = $('#asks'); if (asks) show(asks.closest('section'), [...asks.children].slice(1, 5).map(b => () => b.click()), 2800, 1600);
+const asks = $('#asks'); if (asks) { const s = asks.closest('section'), w = document.createElement('div'); w.className = 'hold2'; s.before(w); w.append(s); let was = -1; const turn = () => { const r = w.getBoundingClientRect(), i = Math.max(0, Math.min(4, Math.floor(-r.top / (w.offsetHeight - innerHeight) * 5))); if (i !== was) { was = i; asks.children[i].click(); const [q, a, o] = ['#q', '#a', '.who'].map($); up(q, 0); say(a, 200); up(o, 700); } }; addEventListener('scroll', turn, {passive: true}); turn(); }
 const paint = $('#colours'); if (paint) { const look = k => { window.SITE?.colour?.go({skin: k}); paint.style.setProperty('--c', Ollie.SKINS[k][1]); }; const chosen = () => paint.querySelector('[aria-checked=true]')?.dataset.c || 'mist'; const go = Object.keys(window.Ollie?.SKINS || {}); show(paint, [...go.map(k => () => look(k)), () => look(chosen())], 520, 300); }
 
 // ---- the engineering page: he comes apart, and turns his head for you ----
-const pull = $('#pull'); if (pull) { let mine = false; const stop = () => { mine = true; }; pull.addEventListener('pointerdown', stop); pull.addEventListener('keydown', stop); const wait = setInterval(() => { if (pull.disabled) return; clearInterval(wait); const t0 = performance.now() + 900, step = t => { if (mine) return; const u = Math.max(0, Math.min(1, (t - t0) / 2600)); pull.value = 100 * u * u * (3 - 2 * u); pull.dispatchEvent(new Event('input')); if (u < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); show($('.turn'), [() => $('#t-old').click(), () => $('#t-new').click()], 3400); }, 200); }
+show($('.turn'), [() => $('#t-old').click(), () => $('#t-new').click()], 3400);
 const heat = $('.quiet svg'); if (heat) when(heat, () => { play(heat.querySelector('.fl'), [{transform: 'scaleX(0)', transformOrigin: '20px 0'}, {transform: 'none', transformOrigin: '20px 0'}], 0, 1600); [...heat.querySelectorAll('text')].forEach((t, i) => play(t, [{opacity: 0}, {opacity: 1}], 500 + i * 130, 500)); });
 
 // ---- the order page: a new colour opens from a circle ----

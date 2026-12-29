@@ -1,0 +1,3 @@
+/* the reading page */
+.intro{background:var(--sage);padding:clamp(40px,6vw,80px) max(var(--pad),calc(50vw - 620px)) clamp(56px,8vw,96px);display:grid;gap:16px}.intro p{font-size:clamp(17px,1.5vw,20px)}
+.pad{padding:clamp(64px,8vw,110px) max(var(--pad),calc(50vw - 620px)) 0}.sound .pad p{color:inherit}.guard .pad{margin-bottom:0;--soft:#f1dfc3}.guard .facts{padding-top:44px}

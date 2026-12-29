@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How Ollie is engineered</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%230c0f10'/%3E%3Cg fill='%23e9fbfa'%3E%3Crect x='25' y='34' width='18' height='30' rx='8'/%3E%3Crect x='57' y='34' width='18' height='30' rx='8'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="more.css">
-<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="film.css">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&window.WebGLRenderingContext)document.documentElement.classList.add('filming')</script>
 </head>
 <body>
 <header class="bar"><nav aria-label="Ollie"><a class="logo" href="index.html">Ollie</a></nav></header>
 <main>
-<section class="apart"><div class="words"><h1>Worked out before he’s built</h1><p>Ollie’s design has 39 parts. We tried him in a computer first, millions of times, and changed what didn’t hold up.</p><p class="note">Every number on this page is a simulation or a calculation, not a measurement. The first real Ollie will be tested against them.</p><div class="pull"><label for="pull">Take him apart</label><input id="pull" type="range" min="0" max="100" value="0" disabled><p class="load" id="load" role="status">Loading his parts</p></div></div>
-<div class="view"><img src="photos/inside.webp" alt="" width="900" height="900"><canvas data-v="apart" role="img" aria-label="Ollie in 3D. The slider takes him apart, and dragging turns him."></canvas></div></section>
+<section class="film" aria-label="Ollie comes apart"><div class="frame">
+<img class="poster" src="photos/inside.webp" alt="" width="900" height="900"><canvas role="img" aria-label="Ollie in 3D. He comes apart as you scroll."></canvas><p class="load" id="load" role="status"></p>
+<article class="act on" data-s="start"><div class="words"><h1>Worked out before he’s built</h1><p>We tried Ollie in a computer first, millions of times, and changed what didn’t hold up.</p><p class="fine1">Every number here is a simulation or a calculation, not a measurement. The first real Ollie will be tested against them.</p></div><img src="photos/inside.webp" alt="Ollie taken apart" width="900" height="900"></article>
+<article class="act" data-s="tour"><div class="words"><h2 data-in="0" data-out=".24">39 parts, held together with screws</h2></div><div class="stop" data-in=".27" data-out=".41"><h2>His face</h2><p>A round touch screen with a 10 cm picture. The camera and a light sensor sit behind the dark dot above it.</p></div><div class="stop" data-in=".43" data-out=".55"><h2>His brain</h2><p>A Raspberry Pi 4, a computer the size of a bank card. It cools through a metal plate, so there’s no fan to hear.</p></div><div class="stop" data-in=".57" data-out=".69"><h2>His neck</h2><p>A small motor turns two gears, and his head rides on a bearing. He can look 165 degrees to either side.</p></div><div class="stop" data-in=".71" data-out=".83"><h2>His voice</h2><p>A speaker in its own sealed box, with a weighted panel at the back for deeper sound.</p></div><div class="stop" data-in=".85" data-out=".97"><h2>His base</h2><p>Steel discs sit low so he stays put when his head turns. Under them is the light that makes his ring glow.</p></div></article>
+</div></section>
 
 <section class="counts"><h2>How many times we tried</h2><p>Not one careful guess. Many, with the best ones tried again under worse conditions.</p>
 <dl><div><dt>4,080,000</dt><dd>pretend sleepers, to find an alarm that wakes people without a fright</dd></div><div><dt>1,040,000</dt><dd>moments of someone moving about, to aim his microphones</dd></div><div><dt>480,000</dt><dd>ways to fit everything inside him, checked for sound and heat</dd></div><div><dt>183,000</dt><dd>speaker designs, the best rebuilt with parts that vary a little</dd></div><div><dt>112,000</dt><dd>pretend scenes, to keep you in the picture as you walk</dd></div></dl></section>
@@ -44,7 +48,7 @@
 <footer><p class="logo">Ollie</p><p>He is a design in progress. The numbers here come from our own simulations and can change when he is measured.</p><p class="by">by uDevelopment</p></footer>
 <script src="menu.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="ollie.js"></script><script src="engineering.js"></script>
+<script src="ollie.js"></script><script src="film.js"></script><script src="engineering.js"></script>
 <script src="motion.js"></script>
 </body>
 </html>
