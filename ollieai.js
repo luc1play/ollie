@@ -13,7 +13,7 @@ const price = first => { for (const b of per.children) { const on = b.dataset.p 
 const pick = k => { p = k; price(); try { localStorage.ollieYearly = k === 'y' ? '1' : '0'; } catch {} };
 per.onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.p !== p) pick(b.dataset.p); };
 per.onkeydown = e => { if (/^Arrow/.test(e.key)) { e.preventDefault(); pick(p === 'm' ? 'y' : 'm'); per.querySelector('[aria-checked=true]').focus(); } };
-price(true);
+price(true); SHOP.ready.then(ok => ok && price());
 let skin = 'pebble'; try { if (localStorage.ollieColour in Ollie.SKINS) skin = localStorage.ollieColour; } catch {}
 if (window.THREE) Ollie.load('').then(() => { view = new Ollie.View(document.querySelector('canvas[data-v=ai]'), {skin, screen: 'blank', mood: 'listen', ring: 'breathe', ringColor: '#7fe3ff', az: -14, el: 8, fit: 3.7, wide: 2.1, ty: 1.5, drag: true}); }).catch(() => document.body.classList.add('flat')); else document.body.classList.add('flat');
 }
