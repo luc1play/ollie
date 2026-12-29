@@ -13,3 +13,4 @@
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr);padding-top:20px;min-height:0}.top .words{padding:0}.view{height:52svh;margin:0 calc(-1*var(--pad))}.ask,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.four{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.pop,.price b i.go2{animation:none}}
+.four.tri{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media(max-width:760px){.four.tri{grid-template-columns:minmax(0,1fr)!important}}

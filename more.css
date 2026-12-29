@@ -24,3 +24,4 @@ body:has(.buy) .bar,main>.buy{background:light-dark(color-mix(in srgb,var(--c,#c
 
 /* what only family sees, with a family link */
 .fam{display:none!important}.family .fam{display:grid!important}.family p.fam{display:block!important}.family .pub{display:none!important}
+.four.tri{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media(max-width:760px){.four.tri{grid-template-columns:minmax(0,1fr)!important}}
