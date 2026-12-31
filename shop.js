@@ -3,8 +3,8 @@ window.SHOP = {
   open: false,    // pre-orders for Ollie. Read certification.md before turning this on
   plans: false,   // OllieAI and OllieAI+. Only once homes really have an Ollie
   price: null,    // Canadian dollars, before tax. null shows that the price is not set
-  links: {pebble: '', mist: '', lavender: '', sage: '', sand: '', terracotta: ''},
-  family: 'TEkhQAU7R3YOFWP97Hh322zqVU5eQ42A6LPAyxZlHuHeeUiGBlk50r1zuhTM2+381GC6MZDyhs7w/qSdYnJdQygUCpYOdUmiJ+/5DChxy/aS4c4M5SXe407udDTiS7cRcXK3txOSwXIilRvdX2NzPo4SuLdOlMP53RS7GX/iHRaTKCkVKI6+bhTDcN7r+FUsEQvip50zD3iO27BiwPyNq0Cm8mh8iJY1gQeCfvBARDT7dYS+cHEunpRcIYFYpBbTDqehiAQLEcVzgX28I8ay+bhL/NDk1OemT6dIHA+52yquP3ZaaINf8vh/mr3MQm67E5oavi++IVLg36A1qn9YRNtaEDhUSmAg0G/0krnQknMZSFRO/0H9ERK5ThIf3EHqGX9jp4SaKy6GSystv5CZ6KUII/b06py4Yx+GLS9bixlHUoBPlUq0kEuDG7jxF55Cq06qYd0H+sJCddRT6BgvXxU8N3L0f1OGTOHbBWTFJZ2fMNImnpP6mUrTQ1blp/TadUUrFdXv4vxvgmMFms1GN+nbmy0J0byMSKG5XQIrhLZX+brS6WJOXVkvoxnDc+OE59rrc0GKF54luuxCvAsrA5xFqipRD+Ud79OvgLLHISese1wZjCbErkPJiPqcAlWT+PxFw97n+HT25N9I',     // the family's price and links, locked. Only a family link opens them. Made by square/setup.mjs --family
+  links: {chalk: '', fog: '', rain: '', eucalyptus: '', oat: '', blush: ''},
+  family: 'HPg4JiuzmRrj99MjoCmx9C072Um3XEwpG6kGk2lmUW4xWR86DmUn0PVAqWASugdPzpiQ/e7/q2Rah2avRQpAKRdIPvQkBGSOd+fOF2d9jNn0DECbXqnUILqg3ZVkANMdto7vANJ1Uy8jTb1GOly11S+wbVO5t0JZewRVK3lQXYAADvIm/xGBHGTRsnG8fBITtJhO6Ya/B/Ke1z7l2y2L7R0MDEWzyLQdy671VPjAVSDZSzHcyorwyT4j1nV72D/F+tSiV3l4meioD7UN1bplPGXaBI6W2L6KWrNaF0rzuqUOK1s2lBSWDt+Jl4EhQd5J/1EMNFu9aSYqYLs0vx52wBNIHMoEHH7zFArOb0YcV9R7RDcqXG8jxCU/opH6UkpTnt5w5XnHx2DgwO2cZTAeOtZKoultNayRNubzv/UzjU5pXvaptYuYbEKV5XVBMSlzZeXWiN/CcjRzWgPj99x6AviFbBYra7YSW7b4UQuUhqWKrtWPBVN1X0jZ/VmrSogICMIaDW+bAOmzbLbcmKrz8AM6BUisTKPBAAhh04mAXx3JjXl3jVhczcYpgRlex1vShzu/louhfNn+hma/RuGVKbXb1qtkiuKn5FXukcJP3fKrkrlKoC8rkZZ0aoYECDodTFWbrcz2',     // the family's price and links, locked. Only a family link opens them. Made by square/setup.mjs --family
   plan: {ai: {m: '', y: ''}, plus: {m: '', y: ''}}
 };
 // only Square's own checkout pages, so a wrong link can never take someone's card

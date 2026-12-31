@@ -15,7 +15,7 @@ window.Film = {clamp, part, start(PLAY, opts, each) {
   let view = null, now = null;
   // where a scene's words begin, measured once for each screen size. 0 means the scene places its own words
   let tops = {}; const fresh = () => { tops = {}; }; addEventListener('resize', fresh); document.fonts?.ready.then(() => { fresh(); move(); });
-  const wordsTop = a => { const k = a.el.dataset.s; if (!(k in tops)) { const l = k === 'rooms' ? [] : k === 'two' ? [...a.el.querySelectorAll('.then2')] : [...a.el.querySelectorAll(':scope>.words,:scope>.stop')]; tops[k] = l.length ? Math.min(...l.map(e => e.offsetTop)) : 0; a.el.style.setProperty('--top', tops[k] + 'px'); } return tops[k]; };
+  const wordsTop = a => { const k = a.el.dataset.s; if (!(k in tops)) { const l = k === 'two' ? [...a.el.querySelectorAll('.then2')] : [...a.el.querySelectorAll(':scope>.words,:scope>.stop')]; tops[k] = l.length ? Math.min(...l.map(e => e.offsetTop)) : 0; a.el.style.setProperty('--top', tops[k] + 'px'); } return tops[k]; };
   const move = () => { const top = sec.getBoundingClientRect().top, H = (sec.offsetHeight - stage.offsetHeight) / total; let y = clamp(-top / H, 0, total - .0001), i = 0; while (y >= list[i].len) y -= list[i++].len; const a = list[i], t = y / a.len, d = dark() ? 1 : 0, tall = innerWidth < innerHeight * .9;
     list.forEach((b, j) => { const on = j === i && (i === 0 || t > .05) && (t < .94 || j === list.length - 1); b.el.classList.toggle('on', on); for (const [e, from, to] of b.timed) e.classList.toggle('on', j === i && t >= from && t < to); });
     // the colour of the next scene arrives at the end of this one
