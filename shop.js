@@ -3,8 +3,8 @@ window.SHOP = {
   open: false,    // pre-orders for Ollie. Read certification.md before turning this on
   plans: false,   // OllieAI and OllieAI+. Only once homes really have an Ollie
   price: null,    // Canadian dollars, before tax. null shows that the price is not set
-  links: {chalk: '', fog: '', rain: '', eucalyptus: '', oat: '', blush: ''},
-  family: 'HPg4JiuzmRrj99MjoCmx9C072Um3XEwpG6kGk2lmUW4xWR86DmUn0PVAqWASugdPzpiQ/e7/q2Rah2avRQpAKRdIPvQkBGSOd+fOF2d9jNn0DECbXqnUILqg3ZVkANMdto7vANJ1Uy8jTb1GOly11S+wbVO5t0JZewRVK3lQXYAADvIm/xGBHGTRsnG8fBITtJhO6Ya/B/Ke1z7l2y2L7R0MDEWzyLQdy671VPjAVSDZSzHcyorwyT4j1nV72D/F+tSiV3l4meioD7UN1bplPGXaBI6W2L6KWrNaF0rzuqUOK1s2lBSWDt+Jl4EhQd5J/1EMNFu9aSYqYLs0vx52wBNIHMoEHH7zFArOb0YcV9R7RDcqXG8jxCU/opH6UkpTnt5w5XnHx2DgwO2cZTAeOtZKoultNayRNubzv/UzjU5pXvaptYuYbEKV5XVBMSlzZeXWiN/CcjRzWgPj99x6AviFbBYra7YSW7b4UQuUhqWKrtWPBVN1X0jZ/VmrSogICMIaDW+bAOmzbLbcmKrz8AM6BUisTKPBAAhh04mAXx3JjXl3jVhczcYpgRlex1vShzu/louhfNn+hma/RuGVKbXb1qtkiuKn5FXukcJP3fKrkrlKoC8rkZZ0aoYECDodTFWbrcz2',     // the family's price and links, locked. Only a family link opens them. Made by square/setup.mjs --family
+  links: {sandstone: '', bone: '', concrete: '', violet: ''},
+  family: 'o9STKVH+rILkQdWZVDH5gER9uwBGRPHynQxSvRfI7gns8l4RnUFiMoJODN28aiJZX8PTUGiG2737h5GYucTaVxg+1Dv28DvtYWsO/PYLmkuvpEgrJtbmkai/L/fGqbgPFsQJ1582QAHPcQESVS9eHqyb0n3wBxVPy4/dyuKSBSu9legBnYvPkZys46Hmd9wIIcrafSxHf2vGUrne1WWpf8eErey5ZwHGEOUo3BZ1pXTCsPIjUwonSzm9hBxcpXMh6qUYEtbXmlu08pvITiBxb12yhO2zUPNIZ6jGjrOKAo11PG/gP4yLWf3qS7cLqi8eKrhRKOPtqPjCA70kTGMS36QBccEdNrHarqwtD9wJ1pXTw4KdaCKtRi/oTaOHDE7VHNMmtBghW8W7tqrxeCxIAgcA8YpSJyegpJRhrYeFCO6WlHUZdeJFqUvg8/d9nK43C7BYsxb/6g7YfEOXk28mmiTinriDAaRXTTh5uTcBdzC33aZ2NdcfiHCMPXG2kzS2rLbimcWTSPerhJoUeEkdoq65ck8Rghgss9lp',     // the family's price and links, locked. Only a family link opens them. Made by square/setup.mjs --family
   plan: {ai: {m: '', y: ''}, plus: {m: '', y: ''}}
 };
 // only Square's own checkout pages, so a wrong link can never take someone's card

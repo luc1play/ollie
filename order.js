@@ -1,5 +1,5 @@
 {
-const $ = i => document.getElementById(i), SKINS = {chalk: ['Chalk', '#e8e5de'], fog: ['Fog', '#cccfcd'], rain: ['Rain', '#bccdd9'], eucalyptus: ['Eucalyptus', '#bfd0bf'], oat: ['Oat', '#e4d8c4'], blush: ['Blush', '#eaccbf']}; let skin = 'chalk';
+const $ = i => document.getElementById(i), SKINS = {sandstone: ['Sandstone', '#bea788'], bone: ['Bone White', '#e8e1d7'], concrete: ['Concrete Grey', '#b4b5b2'], violet: ['Violet', '#a7a4e0']}; let skin = 'sandstone';
 try { if (localStorage.ollieColour in SKINS) skin = localStorage.ollieColour; } catch {}
 const dots = document.querySelector('.dots'); dots.innerHTML = Object.entries(SKINS).map(([k, [n, c]]) => `<button type="button" role="radio" data-k="${k}" aria-label="${n}"><i style="background:${c}"></i></button>`).join('');
 const show = () => { for (const [el, v] of [[dots, skin]]) for (const b of el.children) { const on = b.dataset.k === v; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }

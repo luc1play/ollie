@@ -3,7 +3,7 @@
 const $ = s => document.querySelector(s), cv = n => $(`canvas[data-v=${n}]`), {View, SKINS, clamp, mix, still} = Ollie;
 
 // ---- colours and gallery work before the 3D arrives ----
-let picked = 'rain', colour = null; try { picked = localStorage.ollieColour in SKINS ? localStorage.ollieColour : picked; } catch {}
+let picked = 'sandstone', colour = null; try { picked = localStorage.ollieColour in SKINS ? localStorage.ollieColour : picked; } catch {}
 const dots = $('.dots'); dots.innerHTML = Object.entries(SKINS).map(([k, [n, c]]) => `<button type="button" role="radio" id="c-${k}" data-c="${k}" aria-label="${n}"><i style="background:${c}"></i></button>`).join('');
 const pick = (k, keep) => { picked = k; for (const b of dots.children) { const on = b.dataset.c === k; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; } $('.chosen').textContent = SKINS[k][0]; $('.colours').style.setProperty('--c', SKINS[k][1]); if (colour) colour.go({skin: k}); if (keep) try { localStorage.ollieColour = k; } catch {} };
 dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.c, true); });
@@ -48,12 +48,12 @@ const tell = $('#load');
 try {
   if (!window.WebGLRenderingContext) throw Error('no 3D here');
   Ollie.load('', p => { tell.textContent = p < 1 ? `Bringing him to life, ${Math.round(p * 100)}%` : ''; }).then(() => { tell.textContent = '';
-    const h = new View(cv('hero'), {skin: 'chalk', screen: 'blank', yaw: still ? 0 : -46, mood: still ? 'calm' : 'sleepy', light: still ? 1 : .5, az: -14, el: 7, fit: 3.75, wide: 2.1, ty: 1.5});
+    const h = new View(cv('hero'), {skin: 'bone', screen: 'blank', yaw: still ? 0 : -46, mood: still ? 'calm' : 'sleepy', light: still ? 1 : .5, az: -14, el: 7, fit: 3.75, wide: 2.1, ty: 1.5});
     // he wakes up, looks round the room, finds you and is glad. Tap him and he answers
     let acts = []; const act = L => { acts.forEach(clearTimeout); acts = L.map(([t, o]) => setTimeout(() => h.go(o), t)); };
     if (!still) { act([[700, {mood: 'wonder', light: 1, ring: 'breathe', ringColor: '#7fe3ff'}], [1500, {yaw: 30, mood: 'calm'}], [2700, {yaw: 0}], [3300, {mood: 'happy'}], [5200, {mood: 'calm', ring: 'off'}]]); let way = 1; h.c.addEventListener('click', () => { way = -way; act([[0, {mood: 'happy', yaw: 16 * way, ring: 'breathe', ringColor: '#7fe3ff'}], [260, {yaw: -12 * way}], [560, {yaw: 0}], [2000, {mood: 'calm', ring: 'off'}]]); }); }
-    const s = new View(cv('story'), {skin: 'chalk', ...STORY.turn}), i = new View(cv('inside'), {skin: 'eucalyptus', screen: 'blank', ...OPEN.whole}), g = new View(cv('guard'), {skin: 'chalk', screen: 'guarding', light: .3, yaw: 0, az: 10, el: 6, fit: 3.7, wide: 2, ty: 1.55, look: {keyColor: '#9fc0e6', sky: '#9fb8d8'}});
-    const loud = new View(cv('sound'), {skin: 'rain', screen: 'music', yaw: 0, az: 0, el: 3, fit: 3.7, wide: 2.1, ty: 1.55, ring: 'breathe', ringColor: '#ffd9a8'});
+    const s = new View(cv('story'), {skin: 'bone', ...STORY.turn}), i = new View(cv('inside'), {skin: 'sandstone', screen: 'blank', ...OPEN.whole}), g = new View(cv('guard'), {skin: 'bone', screen: 'guarding', light: .3, yaw: 0, az: 10, el: 6, fit: 3.7, wide: 2, ty: 1.55, look: {keyColor: '#9fc0e6', sky: '#9fb8d8'}});
+    const loud = new View(cv('sound'), {skin: 'violet', screen: 'music', yaw: 0, az: 0, el: 3, fit: 3.7, wide: 2.1, ty: 1.55, ring: 'breathe', ringColor: '#ffd9a8'});
     colour = new View(cv('colour'), {skin: picked, screen: 'home', az: -18, el: 8, fit: 3.8, wide: 2.1, ty: 1.5, drag: true});
     const moves = [follow('.story', s, STORY), follow('.inside', i, OPEN), () => { const r = $('.guard').getBoundingClientRect(), u = clamp((-r.top) / innerHeight, 0, 1), t = clamp((u - .12) / .4, 0, 1); $('.guard').style.setProperty('--t', t.toFixed(3)); g.go({torch: t, cam: t, screen: t > .35 ? 'pin' : 'guarding', yaw: mix(-34, 6, t), light: mix(.3, .5, t)}); }];
     let due = false; const move = () => { due = false; moves.forEach(f => f()); }; addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(move); } }, {passive: true}); addEventListener('resize', move); move();
